@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-002336-AA54-RomanivClearIdealsClosedUnderSums",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "057511113c6e39df899d065f21163b085728924397c36424d6cf3a33e966ea0d",
+      "source": {
+        "revision": "00383235ebbfec0f2a2452e8ead6c5d83cea1d74",
+        "path": "README.md",
+        "sha256": "3610e744b7ffd5e013fa3108780b4e57206db14f7f57b5632ba0691aa0b4671b",
+        "authors": [
+          "Oleh Romaniv"
+        ],
+        "locator": "Printed page 13, Section 6(4), Sum of clear ideals.",
+        "prior_credit": "Oleh Romaniv poses the question in this version. In Section 4 he credits Y. D. Cahyo and N. P. Puspita for the definition of a clear ideal."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $T$ be an arbitrary associative ring with identity $1 \\ne 0$. For every pair of clear two-sided ideals $P_1$ and $P_2$ of $T$, is the ideal sum $P_1+P_2$ clear in $T$?",
+          "title": "Closure of clear ideals under sums",
+          "value": "Binary sum closure would give every ring a greatest clear ideal, formed by the directed union of its clear ideals. Conversely, a greatest clear ideal would contain every such sum, so every sum would be clear."
+        },
+        "zh": {
+          "statement": "设 $T$ 为任意满足 $1 \\ne 0$ 的含幺结合环。对 $T$ 的任意两个清晰双边理想 $P_1$ 和 $P_2$，理想和 $P_1+P_2$ 在 $T$ 中仍是清晰理想吗？",
+          "title": "清晰理想对求和的封闭性",
+          "value": "若清晰理想对两两求和封闭，所有清晰理想的有向并就给出每个环的最大清晰理想。反过来，若最大清晰理想存在，它包含任意两个清晰理想的和，因而该和也是清晰理想。"
+        }
+      }
+    }
+  }
 }
