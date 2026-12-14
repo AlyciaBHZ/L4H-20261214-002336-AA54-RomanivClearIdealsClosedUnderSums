@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "057511113c6e39df899d065f21163b085728924397c36424d6cf3a33e966ea0d",
       "source": {
-        "revision": "00383235ebbfec0f2a2452e8ead6c5d83cea1d74",
+        "revision": "98e76e5a27c31bff902afc50f20ba603fd3c7dd8",
         "path": "README.md",
-        "sha256": "3610e744b7ffd5e013fa3108780b4e57206db14f7f57b5632ba0691aa0b4671b",
+        "sha256": "6ee91f2d6805d8c2453a2641e5a6ea5f28d8c95cdd7e5cca7bdc728085d517b5",
         "authors": [
           "Oleh Romaniv"
         ],
