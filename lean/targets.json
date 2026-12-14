@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "057511113c6e39df899d065f21163b085728924397c36424d6cf3a33e966ea0d",
-      "source": {
-        "revision": "98e76e5a27c31bff902afc50f20ba603fd3c7dd8",
-        "path": "README.md",
-        "sha256": "6ee91f2d6805d8c2453a2641e5a6ea5f28d8c95cdd7e5cca7bdc728085d517b5",
-        "authors": [
-          "Oleh Romaniv"
-        ],
-        "locator": "Printed page 13, Section 6(4), Sum of clear ideals.",
-        "prior_credit": "Oleh Romaniv poses the question in this version. In Section 4 he credits Y. D. Cahyo and N. P. Puspita for the definition of a clear ideal."
-      },
       "reading": {
         "en": {
           "statement": "Let $T$ be an arbitrary associative ring with identity $1 \\ne 0$. For every pair of clear two-sided ideals $P_1$ and $P_2$ of $T$, is the ideal sum $P_1+P_2$ clear in $T$?",
@@ -35,7 +23,43 @@
           "title": "清晰理想对求和的封闭性",
           "value": "若清晰理想对两两求和封闭，所有清晰理想的有向并就给出每个环的最大清晰理想。反过来，若最大清晰理想存在，它包含任意两个清晰理想的和，因而该和也是清晰理想。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The zero ring is excluded by the source convention. The zero ideal and equal or comparable pairs remain in the scope of the quantifiers.",
+        "correspondence": {
+          "conclusion": "The sum of the two ideals is a clear ideal in the same ambient ring. This is the proposition corresponding to a positive answer.",
+          "correspondence": "The English and Chinese versions preserve the same quantifiers, witness conditions and implication. Proving the registered proposition or its negation answers the source question.",
+          "definitions": "Sections One and Four define the ambient ring, unit-regular elements, clear elements and clear two-sided ideals. The two predicates and the ideal supremum express these definitions and the ordinary sum.",
+          "hypotheses": "For every nonzero associative unital ring and every pair of its two-sided ideals, assume that each ideal is clear in that ring.",
+          "reviewer": "site-review-duvq0KgNQ_XWqWIjPqFMiyVXa77opL_U3zefBkKPN0s",
+          "scope": "The universal closure question includes noncommutative rings. The greatest clear ideal mentioned by Romaniv is the pointwise consequence of binary closure, and its existence conversely implies binary closure.",
+          "source_statement": "On printed page thirteen in Section Six, question four, Romaniv asks whether the sum of two clear ideals in an arbitrary ring is again a clear ideal."
+        },
+        "dependencies": "Romaniv's Section One and Section Four supply the definitions. Cahyo and Puspita corroborate the ambient-ring reading. The formal target uses Mathlib rings, units and the lattice of two-sided ideals.",
+        "domains": "The ambient type carries a nontrivial unital associative ring structure. Both ideals are two-sided and all witnesses for clarity lie in that ring.",
+        "evidence": {
+          "audit_sha256": "49ee3e0dfaed89387133ecbf60e3a06ea49562ba360f0747dee881ef47ae6318",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9bdfe866b56b4f1bcb149ab82699f2f083a71b6cc8486891eded502bdaa1cc2c"
+        },
+        "nonvacuity": "Zero is clear in every such ring using the identity and its additive inverse as summands and the identity as the regularity witness. The family of clear ideals therefore contains the zero ideal.",
+        "preparer": "site-publication-98e76e5a27c31bff902afc50f20ba603fd3c7dd8",
+        "reviewer": "site-review-duvq0KgNQ_XWqWIjPqFMiyVXa77opL_U3zefBkKPN0s",
+        "source_sha256": "6ee91f2d6805d8c2453a2641e5a6ea5f28d8c95cdd7e5cca7bdc728085d517b5",
+        "target_digest": "057511113c6e39df899d065f21163b085728924397c36424d6cf3a33e966ea0d"
+      },
+      "source": {
+        "authors": [
+          "Oleh Romaniv"
+        ],
+        "locator": "Printed page 13, Section 6(4), Sum of clear ideals.",
+        "path": "README.md",
+        "prior_credit": "Oleh Romaniv poses the question in this version. In Section 4 he credits Y. D. Cahyo and N. P. Puspita for the definition of a clear ideal.",
+        "revision": "98e76e5a27c31bff902afc50f20ba603fd3c7dd8",
+        "sha256": "6ee91f2d6805d8c2453a2641e5a6ea5f28d8c95cdd7e5cca7bdc728085d517b5"
+      },
+      "state": "ready",
+      "target_digest": "057511113c6e39df899d065f21163b085728924397c36424d6cf3a33e966ea0d"
     }
   }
 }

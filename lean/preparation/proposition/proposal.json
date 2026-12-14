@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $T$ be an arbitrary associative ring with identity $1 \\ne 0$.",
+      "id": "ambient-ring",
+      "lean_fragment": "∀ (T : Type u) [Ring T] [Nontrivial T] (P₁ P₂ : TwoSidedIdeal T),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An element $a\\in T$ is clear in $T$ if there are $r\\in T$ and $s,v\\in T^\\times$ such that\n\n$$a=r+s,\\qquad r=rvr.$$\n\nThe second equality makes $r$ unit-regular.",
+      "id": "clear-element",
+      "lean_fragment": "∃ (r : T) (s v : Tˣ), a = r + (s : T) ∧ r = r * (v : T) * r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "若 $T$ 的双边理想 $P$ 中每个元素 $a\\in P$ 都在 $T$ 中清晰，则称 $P$ 是清晰理想。",
+      "id": "ambient-clear-ideal",
+      "lean_fragment": "def romanivIsClearIdeal {T : Type u} [Ring T] (P : TwoSidedIdeal T) : Prop :=\n  ∀ a ∈ P, romanivIsClearElement a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "理想和为 $P_1+P_2=\\{a+b\\mid a\\in P_1,\\ b\\in P_2\\}$。",
+      "id": "ideal-sum",
+      "lean_fragment": "romanivIsClearIdeal (P₁ ⊔ P₂)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对 $T$ 的任意两个清晰双边理想 $P_1$ 和 $P_2$，理想和 $P_1+P_2$ 在 $T$ 中仍是清晰理想吗？",
+      "id": "binary-closure",
+      "lean_fragment": "∀ (T : Type u) [Ring T] [Nontrivial T] (P₁ P₂ : TwoSidedIdeal T),\n    romanivIsClearIdeal P₁ → romanivIsClearIdeal P₂ →\n      romanivIsClearIdeal (P₁ ⊔ P₂)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-98e76e5a27c31bff902afc50f20ba603fd3c7dd8",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement expresses the full binary sum question for every nonzero associative ring with identity. It defines clarity for every ideal element using a unit-regular summand and a unit in the ambient ring.",
+      "credit": "Oleh Romaniv poses the sum question in the first version of Clear Rings, Unit-Regular Stable Range One, and Peirce–Schur Decompositions. Romaniv cites Yassin Dwi Cahyo and Nikken Prima Puspita for the definition of a clear ideal.",
+      "motivation": "Binary sum closure would make the clear two-sided ideals of a ring a directed family. Their union would be the greatest clear ideal, which Romaniv calls the clear radical.",
+      "statement": "Let $T$ be an arbitrary associative ring with identity $1 \\ne 0$. For every pair of clear two-sided ideals $P_1$ and $P_2$ of $T$, is the ideal sum $P_1+P_2$ clear in $T$?",
+      "title": "Closure of clear ideals under sums"
+    },
+    "zh": {
+      "contribution": "冻结命题表达任意非零含幺结合环中清晰双边理想的两两求和问题。对理想的每个元素，清晰性要求在母环中分解为单位正则元与单位的和。",
+      "credit": "Oleh Romaniv 在《清晰环、单位正则稳定秩一与 Peirce–Schur 分解》第一版中提出求和问题，并引 Yassin Dwi Cahyo 与 Nikken Prima Puspita 的论文作为清晰理想定义的出处。",
+      "motivation": "若清晰双边理想对两两求和封闭，它们便构成有向族，其并集就是 Romaniv 所称的清晰根，也就是包含所有清晰理想的最大清晰理想。",
+      "statement": "设 $T$ 为任意满足 $1 \\ne 0$ 的含幺结合环。对 $T$ 的任意两个清晰双边理想 $P_1$ 和 $P_2$，理想和 $P_1+P_2$ 在 $T$ 中仍是清晰理想吗？",
+      "title": "清晰理想对求和的封闭性"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-002336-AA54-RomanivClearIdealsClosedUnderSums",
+  "review_scope": {
+    "boundary_cases": "The zero ring is excluded by the source convention. The zero ideal and equal or comparable pairs remain in the scope of the quantifiers.",
+    "correspondence": {
+      "conclusion": "The sum of the two ideals is a clear ideal in the same ambient ring. This is the proposition corresponding to a positive answer.",
+      "correspondence": "The English and Chinese versions preserve the same quantifiers, witness conditions and implication. Proving the registered proposition or its negation answers the source question.",
+      "definitions": "Sections One and Four define the ambient ring, unit-regular elements, clear elements and clear two-sided ideals. The two predicates and the ideal supremum express these definitions and the ordinary sum.",
+      "hypotheses": "For every nonzero associative unital ring and every pair of its two-sided ideals, assume that each ideal is clear in that ring.",
+      "reviewer": "site-review-duvq0KgNQ_XWqWIjPqFMiyVXa77opL_U3zefBkKPN0s",
+      "scope": "The universal closure question includes noncommutative rings. The greatest clear ideal mentioned by Romaniv is the pointwise consequence of binary closure, and its existence conversely implies binary closure.",
+      "source_statement": "On printed page thirteen in Section Six, question four, Romaniv asks whether the sum of two clear ideals in an arbitrary ring is again a clear ideal."
+    },
+    "dependencies": "Romaniv's Section One and Section Four supply the definitions. Cahyo and Puspita corroborate the ambient-ring reading. The formal target uses Mathlib rings, units and the lattice of two-sided ideals.",
+    "domains": "The ambient type carries a nontrivial unital associative ring structure. Both ideals are two-sided and all witnesses for clarity lie in that ring.",
+    "nonvacuity": "Zero is clear in every such ring using the identity and its additive inverse as summands and the identity as the regularity witness. The family of clear ideals therefore contains the zero ideal.",
+    "preparer": "site-publication-98e76e5a27c31bff902afc50f20ba603fd3c7dd8",
+    "reviewer": "site-review-duvq0KgNQ_XWqWIjPqFMiyVXa77opL_U3zefBkKPN0s",
+    "source_sha256": "6ee91f2d6805d8c2453a2641e5a6ea5f28d8c95cdd7e5cca7bdc728085d517b5",
+    "target_digest": "057511113c6e39df899d065f21163b085728924397c36424d6cf3a33e966ea0d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Oleh Romaniv"
+    ],
+    "locator": "Printed page 13, Section 6(4), Sum of clear ideals.",
+    "path": "README.md",
+    "prior_credit": "Oleh Romaniv poses the question in this version. In Section 4 he credits Y. D. Cahyo and N. P. Puspita for the definition of a clear ideal.",
+    "revision": "98e76e5a27c31bff902afc50f20ba603fd3c7dd8",
+    "sha256": "6ee91f2d6805d8c2453a2641e5a6ea5f28d8c95cdd7e5cca7bdc728085d517b5"
+  },
+  "source_digest": "6ee91f2d6805d8c2453a2641e5a6ea5f28d8c95cdd7e5cca7bdc728085d517b5",
+  "sources": {
+    "README.md": {
+      "sha256": "6ee91f2d6805d8c2453a2641e5a6ea5f28d8c95cdd7e5cca7bdc728085d517b5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nuniverse u\n\ndef romanivIsClearElement {T : Type u} [Ring T] (a : T) : Prop :=\n  ∃ (r : T) (s v : Tˣ), a = r + (s : T) ∧ r = r * (v : T) * r\n\ndef romanivIsClearIdeal {T : Type u} [Ring T] (P : TwoSidedIdeal T) : Prop :=\n  ∀ a ∈ P, romanivIsClearElement a\n\ndef wishpool_target_prop : Prop :=\n  ∀ (T : Type u) [Ring T] [Nontrivial T] (P₁ P₂ : TwoSidedIdeal T),\n    romanivIsClearIdeal P₁ → romanivIsClearIdeal P₂ →\n      romanivIsClearIdeal (P₁ ⊔ P₂)\n",
+    "state": "preparing",
+    "target_digest": "057511113c6e39df899d065f21163b085728924397c36424d6cf3a33e966ea0d"
+  },
+  "target_id": "proposition"
+}
