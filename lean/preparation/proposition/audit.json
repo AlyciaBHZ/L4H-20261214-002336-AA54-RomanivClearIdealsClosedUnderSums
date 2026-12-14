@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero ring falls outside the standing convention. Rings of positive characteristic and rings with noncommutative multiplication remain in scope.",
+      "clause": "ambient-ring",
+      "conclusion": "The ensuing closure implication is asserted separately for every ambient ring admitted by the standing convention.",
+      "definitions": "The Lean Ring structure supplies associative multiplication and an identity. Nontriviality is equivalent in a ring to the identity differing from zero.",
+      "dependencies": "The interpretation uses the Mathlib ring structure and the standard equivalence of nontriviality with distinct zero and one in a ring.",
+      "hypotheses": "The standing convention of Section 1 places only the associative, unital and nonzero conditions on the ambient ring.",
+      "nonvacuity": "The integers and matrix rings over the integers furnish nonzero unital examples, so the ambient assumptions are satisfiable.",
+      "quantifiers": "The target universally quantifies over the carrier type, its ring structure and nontriviality, followed by both ideals of that same ring.",
+      "scope_and_credit": "Romaniv states the convention on printed page 1 in Section 1 and applies it to the arbitrary ring in the question on printed page 13.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The unit-regular summand is allowed to be zero. Each unit itself is clear by taking this zero summand and the identity as the regularity witness.",
+      "clause": "clear-element",
+      "conclusion": "An element satisfies the predicate precisely when the same witnesses satisfy both the decomposition and the unit-regularity equation.",
+      "definitions": "The first equation gives the decomposition into the summand and a unit. The second equation makes the summand unit-regular using the second unit.",
+      "dependencies": "Coercion of each Lean unit to the ring gives the element used in the equations. Associativity fixes the meaning of the three-factor product.",
+      "hypotheses": "Both unit witnesses belong to the group of units of the ambient ring. The witness for unit regularity sits between the two copies of the summand.",
+      "nonvacuity": "Zero is clear using the identity as the unit-regular summand, its additive inverse as the unit summand and the identity as the regularity witness.",
+      "quantifiers": "For the given element, the unit-regular summand and the two units are existential witnesses in the ambient ring. They may depend on the element.",
+      "scope_and_credit": "Romaniv gives the two element definitions in Section 1 and attributes the clear-element terminology there to Zabavsky, Domsha and Romaniv.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the zero ideal only zero is tested. For the whole ring the membership condition holds for every ring element, giving the definition of a clear ring.",
+      "clause": "ambient-clear-ideal",
+      "conclusion": "The predicate states that the whole ideal is contained in the set of clear elements of the ambient ring.",
+      "definitions": "The Lean ideal predicate restricts the element quantified over by membership in the ideal and calls the clear-element predicate in the ambient ring.",
+      "dependencies": "The clause uses Mathlib membership in a two-sided ideal and the preceding witness-based definition of a clear element.",
+      "hypotheses": "The parameter is an ambient ring with the given ring structure and a two-sided ideal in that ring. The target additionally requires the ring to be nontrivial.",
+      "nonvacuity": "The zero ideal qualifies in every allowed ring because zero is the sum of the identity and its negative, with the identity witnessing unit regularity.",
+      "quantifiers": "Every element belonging to the specified two-sided ideal must satisfy the ambient predicate, with separate witnesses available for each element.",
+      "scope_and_credit": "Romaniv gives this definition in Section 4 and cites Cahyo and Puspita. Their Definition 2.1 and Remark 2.2 on printed page 2 place the witnesses in the ambient ring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Summing with the zero ideal recovers the other ideal. If one ideal contains the other, their sum is the larger ideal.",
+      "clause": "ideal-sum",
+      "conclusion": "The ideal whose clarity is asserted is exactly the set of sums specified by the manuscript in both languages.",
+      "definitions": "The supremum in the lattice of two-sided ideals is the ideal of elementwise sums, since that set is a two-sided ideal and is the least one containing both.",
+      "dependencies": "This uses the ideal-lattice interpretation of supremum and closure of two-sided ideals under addition and left and right multiplication.",
+      "hypotheses": "Both ideals belong to the same ring. Their additive subgroup and two-sided absorption properties ensure that the set of pairwise sums is an ideal.",
+      "nonvacuity": "Every sum ideal contains zero because each input ideal contains zero. The clear-ideal conclusion applies to every element in this ideal.",
+      "quantifiers": "Each member of the sum admits two addends, one in each ideal, and every sum of two such addends lies in the sum ideal.",
+      "scope_and_credit": "The sum is the ordinary two-sided ideal sum in Romaniv's question on printed page 13, used without any structural condition on the summands.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target includes repeated ideals, comparable ideals and the zero ideal. The question also includes incomparable pairs with no extra Jacobson-radical condition.",
+      "clause": "binary-closure",
+      "conclusion": "The registered proposition is the affirmative answer to binary sum closure. A proof of its negation supplies a negative answer to that same general proposition.",
+      "definitions": "The same ambient clear-ideal predicate applies to both premises and to the sum in the conclusion. Witnesses are chosen separately for each element.",
+      "dependencies": "The target combines the ambient clear-ideal definition with the two-sided ideal supremum. The separate assertion about greatest ideals follows by a directed union argument.",
+      "hypotheses": "The conditional assumes only that each of the two ideals is clear in the chosen nonzero unital associative ring.",
+      "nonvacuity": "Taking two zero ideals satisfies the premises in each ambient ring. Sum closure still has to be decided for all other pairs satisfying the premises.",
+      "quantifiers": "The ring and both ideals are universally quantified. For each choice the two clarity premises imply clarity of that pair's sum.",
+      "scope_and_credit": "Oleh Romaniv poses this question in Section 6, question four. Proposition 4.6 establishes sum closure with the Jacobson radical and existence of inclusion-maximal clear ideals.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9bdfe866b56b4f1bcb149ab82699f2f083a71b6cc8486891eded502bdaa1cc2c",
+  "repository": "lean4human/L4H-20261214-002336-AA54-RomanivClearIdealsClosedUnderSums",
+  "reviewer_operation": "site-review-duvq0KgNQ_XWqWIjPqFMiyVXa77opL_U3zefBkKPN0s",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Romaniv's question on printed page thirteen is fully represented by the universal implication asserting clarity of the sum. The ring convention and both clarity definitions are carried over from Sections One and Four, with the sum represented by the supremum of two-sided ideals. The parenthetical reference to a greatest clear ideal follows because the clear ideals include zero and binary closure makes them directed by inclusion. Their union is a two-sided ideal and each member is clear in the ambient ring. Conversely, a greatest clear ideal contains every such sum, so each sum is clear. Proposition 4.6 proves closure under adding the Jacobson radical and existence of inclusion-maximal clear ideals. Romaniv leaves the arbitrary binary sum question open in this version.",
+  "source_digest": "6ee91f2d6805d8c2453a2641e5a6ea5f28d8c95cdd7e5cca7bdc728085d517b5",
+  "target_id": "proposition"
+}
